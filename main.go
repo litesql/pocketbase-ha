@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"database/sql"
 	"fmt"
 	"log"
@@ -397,7 +396,6 @@ func (m *Model) MarkAsNotNew() {
 func (m *Model) TriggerAfterEvent(app core.App) {
 	event := new(core.ModelEvent)
 	event.App = app
-	event.Context = context.Background()
 	event.Type = m.eventType
 	event.Model = m
 	switch m.eventType {
