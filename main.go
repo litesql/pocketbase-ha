@@ -37,7 +37,7 @@ func init() {
 		ha.WithChangeSetInterceptor(interceptor),
 	}
 
-	if os.Getenv("PB_MULTIWRITER") == "true" {
+	if isMultiwriterEnabled() {
 		drv.Options = append(drv.Options, ha.WithAsyncPublisher())
 	} else if async := os.Getenv("PB_ASYNC_PUBLISHER"); async != "" {
 		b, err := strconv.ParseBool(async)
@@ -145,7 +145,7 @@ func init() {
 func main() {
 	app := pocketbase.NewWithConfig(pocketbase.Config{
 		DBConnect: func(dbPath string) (*dbx.DB, error) {
-			if os.Getenv("PB_MULTIWRITER") == "true" {
+			if isMultiwriterEnabled() {
 				dbPath = fmt.Sprintf("file:%s?vfs=multiwriter&mw_rebase=1", dbPath)
 			}
 			return dbx.Open("pb_ha", dbPath)
@@ -446,4 +446,15 @@ func defaultPublicDir() string {
 	}
 
 	return filepath.Join(os.Args[0], "../pb_public")
+}
+
+func isMultiwriterEnabled() bool {
+	if multiwriter := os.Getenv("PB_MULTIWRITER"); multiwriter != "" {
+		b, err := strconv.ParseBool(multiwriter)
+		if err != nil {
+			log.Fatalf("invalid PB_MULTIWRITER: %v", err)
+		}
+		return b
+	}
+	return false
 }
