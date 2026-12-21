@@ -4,13 +4,14 @@ go 1.27.0
 
 require (
 	ganigeorgiev.com/pocketbase/dbx v1.14.0
-	ganigeorgiev.com/pocketbase/pocketbase v0.43.1
+	ganigeorgiev.com/pocketbase/pocketbase v0.43.3
 	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/knz/bubbline v0.0.0-20251201090646-433e881e9884
 	github.com/litesql/go-ha v0.19.5
 	github.com/litesql/go-sqlite-ha v0.19.0
 	github.com/litesql/go-sqlite3 v1.14.57
 	github.com/litesql/go-sqlite3-ha v0.19.4
+	github.com/litesql/sqlite-multiwriter v0.7.9
 	github.com/spf13/cobra v1.10.2
 	google.golang.org/grpc v1.86.0
 	modernc.org/sqlite v1.64.0
@@ -35,7 +36,7 @@ require (
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/coder/websocket v1.8.17 // indirect
 	github.com/disintegration/imaging v1.6.2 // indirect
-	github.com/dlclark/regexp2/v2 v2.15.0 // indirect
+	github.com/dlclark/regexp2/v2 v2.15.1 // indirect
 	github.com/domodwyer/mailyak/v3 v3.6.2 // indirect
 	github.com/dop251/base64dec v0.0.0-20231022112746-c6c9f9a96217 // indirect
 	github.com/dop251/goja v0.0.0-20261220122146-9812e7653544 // indirect
@@ -93,7 +94,7 @@ require (
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	modernc.org/libc v1.83.3 // indirect
 	modernc.org/mathutil v1.7.1 // indirect

@@ -5,6 +5,7 @@ package main
 import (
 	"github.com/litesql/go-sqlite3"
 	sqlite3ha "github.com/litesql/go-sqlite3-ha"
+	_ "github.com/litesql/sqlite-multiwriter/cgo"
 )
 
 var drv = sqlite3ha.Driver{

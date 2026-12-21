@@ -6,6 +6,7 @@ import (
 	"context"
 
 	sqliteha "github.com/litesql/go-sqlite-ha"
+	_ "github.com/litesql/sqlite-multiwriter/ccgo"
 	"modernc.org/sqlite"
 )
 

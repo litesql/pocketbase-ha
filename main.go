@@ -37,7 +37,9 @@ func init() {
 		ha.WithChangeSetInterceptor(interceptor),
 	}
 
-	if async := os.Getenv("PB_ASYNC_PUBLISHER"); async != "" {
+	if os.Getenv("PB_MULTIWRITER") == "true" {
+		drv.Options = append(drv.Options, ha.WithAsyncPublisher())
+	} else if async := os.Getenv("PB_ASYNC_PUBLISHER"); async != "" {
 		b, err := strconv.ParseBool(async)
 		if err != nil {
 			log.Fatalf("invalid PB_ASYNC_PUBLISHER: %v", err)
@@ -143,6 +145,9 @@ func init() {
 func main() {
 	app := pocketbase.NewWithConfig(pocketbase.Config{
 		DBConnect: func(dbPath string) (*dbx.DB, error) {
+			if os.Getenv("PB_MULTIWRITER") == "true" {
+				dbPath = fmt.Sprintf("file:%s?vfs=multiwriter&mw_rebase=1", dbPath)
+			}
 			return dbx.Open("pb_ha", dbPath)
 		},
 	})
@@ -237,15 +242,7 @@ func main() {
 	app.OnServe().BindFunc(func(se *core.ServeEvent) error {
 		close(bootstrap)
 
-		var dataDSN string
-		for _, dsn := range ha.ListDSN() {
-			if strings.HasSuffix(dsn, "data.db") {
-				dataDSN = dsn
-				break
-			}
-		}
-
-		connector, ok := ha.LookupConnector(dataDSN)
+		connector, ok := ha.LookupConnectorByReplicationID("data.db")
 		if !ok {
 			return fmt.Errorf("connector not found")
 		}
@@ -291,8 +288,9 @@ func main() {
 	})
 
 	app.OnTerminate().BindFunc(func(e *core.TerminateEvent) error {
+		err := e.Next()
 		ha.Shutdown()
-		return e.Next()
+		return err
 	})
 
 	interceptor.app = app

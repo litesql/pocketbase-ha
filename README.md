@@ -65,6 +65,7 @@ Set up your environment variables to configure the cluster:
 | `PB_GRPC_PORT` | TCP Port for the gRPC service to enable remote database access. | |
 | `PB_GRPC_TOKEN` | Authentication token for securing remote database access via gRPC. | |
 | `PB_LOCAL_TARGET`    | Specifies the service URL to redirect requests when this node is the leader. Useful for enabling leader election. | |
+| `PB_MULTIWRITER` | Enable [sqlite-multiwriter](https://github.com/sqliteai/sqlite-multiwriter) VFS | |
 | `PB_NAME`            | A unique name for the node. Defaults to the system's hostname if not provided. | $HOSTNAME |
 | `PB_NATS_PORT`       | Port for the embedded NATS server (use only if running an embedded NATS server). | |
 | `PB_NATS_STORE_DIR`  | Directory for storing data for the embedded NATS server.                   | /tmp/nats |
