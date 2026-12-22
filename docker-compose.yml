@@ -17,6 +17,7 @@ services:
       - PB_SUPERUSER_EMAIL=test@example.com
       - PB_SUPERUSER_PASS=1234567890
       - PB_GRPC_PORT=9090
+      - PB_MULTIWRITER=true
 
   node2:
     image: ghcr.io/litesql/pocketbase-ha:latest
@@ -34,6 +35,7 @@ services:
       - PB_REPLICAS=1
       - PB_LOCAL_TARGET=http://node2:8090
       - PB_GRPC_PORT=9090
+      - PB_MULTIWRITER=true
 
   node3:
     image: ghcr.io/litesql/pocketbase-ha:latest
@@ -51,6 +53,7 @@ services:
       - PB_REPLICAS=1
       - PB_LOCAL_TARGET=http://node3:8090
       - PB_GRPC_PORT=9090
+      - PB_MULTIWRITER=true
 
 volumes:
   node1_data:

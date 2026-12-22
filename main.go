@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -209,6 +210,41 @@ func main() {
 	)
 
 	app.RootCmd.ParseFlags(os.Args[1:])
+
+	if isMultiwriterEnabled() {
+		app.OnBootstrap().BindFunc(func(e *core.BootstrapEvent) error {
+			if err := e.Next(); err != nil {
+				return err
+			}
+
+			var maxConns int
+			if threads := os.Getenv("PB_MULTIWRITER_THREADS"); threads != "" {
+				threadsInt, err := strconv.Atoi(threads)
+				if err != nil {
+					panic("invalid PB_MULTIWRITER_THREADS value: " + err.Error())
+				}
+				maxConns = threadsInt
+			} else {
+				maxConns = max(runtime.NumCPU(), 4)
+			}
+
+			db, ok := e.App.NonconcurrentDB().(interface{ DB() *sql.DB })
+			if !ok {
+				return fmt.Errorf("nonconcurrent DB does not expose *sql.DB")
+			}
+
+			db.DB().SetMaxOpenConns(maxConns)
+			db.DB().SetMaxIdleConns(maxConns)
+
+			auxDB, ok := e.App.AuxNonconcurrentDB().(interface{ DB() *sql.DB })
+			if !ok {
+				return fmt.Errorf("auxiliary nonconcurrent DB does not expose *sql.DB")
+			}
+			auxDB.DB().SetMaxOpenConns(maxConns)
+			auxDB.DB().SetMaxIdleConns(maxConns)
+			return nil
+		})
+	}
 
 	// ---------------------------------------------------------------
 	// Plugins and hooks:
