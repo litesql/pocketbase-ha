@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/lipgloss"
-	"github.com/charmbracelet/lipgloss/table"
+	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/table"
 	"github.com/knz/bubbline"
 	"github.com/knz/bubbline/history"
 	sqlv1 "github.com/litesql/go-ha/api/sql/v1"
